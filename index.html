@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNF 夏日像素风小游戏 · UI Design Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.15);
+  --text-primary: #f0f0f5;
+  --text-secondary: #8888a0;
+  --text-muted: #555570;
+  --accent: #6c5ce7;
+  --accent-glow: rgba(108,92,231,0.3);
+  --accent2: #00cec9;
+  --tag-bg: rgba(108,92,231,0.15);
+  --tag-text: #a29bfe;
+  --hero-gradient: linear-gradient(180deg, #0a0a1a 0%, #0f0f20 50%, #0a0a0f 100%);
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+  --card-radius: 16px;
+  --glass: saturate(180%) blur(20px);
+  --nav-bg: rgba(10,10,15,0.85);
+}
+
+[data-theme="pixel"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: rgba(0,206,201,0.06);
+  --bg-card-hover: rgba(0,206,201,0.12);
+  --border: rgba(0,206,201,0.2);
+  --border-hover: rgba(0,206,201,0.4);
+  --text-primary: #e0f7fa;
+  --text-secondary: #80cbc4;
+  --text-muted: #4db6ac;
+  --accent: #00cec9;
+  --accent-glow: rgba(0,206,201,0.4);
+  --accent2: #ffeaa7;
+  --tag-bg: rgba(0,206,201,0.2);
+  --tag-text: #00cec9;
+  --hero-gradient: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  --font-heading: 'Press Start 2P', monospace;
+  --font-body: 'Press Start 2P', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --card-radius: 0px;
+  --glass: none;
+  --nav-bg: rgba(15,15,35,0.95);
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* ========== PIXEL THEME EXTRAS ========== */
+[data-theme="pixel"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,206,201,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,206,201,0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="pixel"] * {
+  image-rendering: pixelated;
+}
+
+/* ========== NAV ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-theme="pixel"] .nav-logo { font-size: 10px; }
+
+.nav-logo .pixel-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0% 75%, 0% 25%);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .nav-links a {
+  font-size: 9px;
+  border-radius: 0;
+  border: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+[data-theme="pixel"] .nav-links a:hover,
+[data-theme="pixel"] .nav-links a.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+[data-theme="pixel"] .theme-toggle { border-radius: 0; border-width: 2px; }
+
+.theme-btn {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .theme-btn {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  border-radius: 0;
+}
+
+.theme-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+/* ========== SECTIONS ========== */
+section { position: relative; z-index: 1; }
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--hero-gradient);
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+[data-theme="pixel"] .hero-badge {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  border-radius: 0;
+  border-width: 2px;
+  animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.6; }
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 50%, var(--accent2) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="pixel"] .hero h1 { font-size: clamp(18px, 3vw, 36px); line-height: 1.6; }
+
+.hero p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+[data-theme="pixel"] .hero p { font-size: 10px; line-height: 2; }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.stat-item { text-align: center; }
+
+.stat-num {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+[data-theme="pixel"] .stat-num { font-size: 24px; }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+[data-theme="pixel"] .stat-label { font-size: 8px; }
+
+/* ========== SECTION TITLES ========== */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+[data-theme="pixel"] .section-title { font-size: 16px; }
+
+.section-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+[data-theme="pixel"] .section-subtitle { font-size: 9px; }
+
+/* ========== TIMELINE ========== */
+#timeline { padding: 100px 0; }
+
+.timeline-wrapper {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 40px 0 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.timeline-wrapper::-webkit-scrollbar { display: none; }
+
+.timeline-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.tl-card {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 24px 20px;
+  position: relative;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.tl-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+
+[data-theme="pixel"] .tl-card:hover {
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.tl-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 3px solid var(--bg-primary);
+  border-radius: 50%;
+  position: absolute;
+  top: -7px;
+  left: 24px;
+}
+
+[data-theme="pixel"] .tl-dot { border-radius: 0; }
+
+.tl-ver {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+[data-theme="pixel"] .tl-ver { font-size: 12px; }
+
+.tl-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+[data-theme="pixel"] .tl-date { font-size: 7px; }
+
+.tl-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+[data-theme="pixel"] .tl-desc { font-size: 8px; line-height: 1.8; }
+
+.tl-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  font-size: 10px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border-radius: 10px;
+}
+
+[data-theme="pixel"] .tl-tag { border-radius: 0; font-size: 7px; }
+
+/* ========== GALLERY TABS ========== */
+#gallery { padding: 80px 0; }
+
+.gallery-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.gallery-tab {
+  padding: 10px 24px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .gallery-tab {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  border-radius: 0;
+  border-width: 2px;
+}
+
+.gallery-tab:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+.gallery-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .filter-btn {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  border-radius: 0;
+}
+
+.filter-btn:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+.filter-btn.active {
+  background: var(--tag-bg);
+  border-color: var(--accent);
+  color: var(--tag-text);
+}
+
+/* ========== GRID ========== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.gallery-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+[data-theme="pixel"] .gallery-item:hover {
+  box-shadow: 0 0 16px var(--accent-glow), 4px 4px 0 var(--accent);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.03); }
+
+.gallery-meta {
+  padding: 16px 20px;
+}
+
+.gallery-meta h3 {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+[data-theme="pixel"] .gallery-meta h3 { font-size: 9px; }
+
+.gallery-meta .meta-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.meta-tag {
+  font-size: 10px;
+  padding: 3px 10px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border-radius: 8px;
+}
+
+[data-theme="pixel"] .meta-tag { border-radius: 0; font-size: 7px; }
+
+/* ========== LIGHTBOX ========== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(20px);
+}
+
+.lightbox.open { display: flex; opacity: 1; }
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+[data-theme="pixel"] .lightbox img { border-radius: 0; }
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-size: 32px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.lightbox-close:hover { opacity: 1; }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  padding: 20px;
+}
+
+.lightbox-nav:hover { opacity: 1; }
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+.lightbox-info {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+[data-theme="pixel"] .lightbox-info { font-size: 9px; }
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+[data-theme="pixel"] .footer p { font-size: 8px; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; }
+  .nav-links { display: none; }
+  .container { padding: 0 16px; }
+  .hero { min-height: 60vh; }
+  .hero-stats { gap: 24px; }
+  .stat-num { font-size: 24px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .tl-card { flex: 0 0 180px; }
+}
+
+/* ========== PROMPTS SECTION ========== */
+#prompts { padding: 80px 0; }
+
+.prompt-plan-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.prompt-plan-tab {
+  padding: 10px 24px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .prompt-plan-tab {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  border-radius: 0;
+  border-width: 2px;
+}
+
+.prompt-plan-tab:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+.prompt-plan-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.prompt-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 500px) { .prompt-cards { grid-template-columns: 1fr; } }
+
+.prompt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.prompt-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.prompt-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(0,0,0,0.2);
+}
+
+.prompt-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.prompt-card-img:hover img {
+  transform: scale(1.05);
+}
+
+.prompt-card-img .img-zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 10px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+[data-theme="pixel"] .prompt-card-img .img-zoom-hint { border-radius: 0; font-size: 7px; }
+
+.prompt-card-img:hover .img-zoom-hint { opacity: 1; }
+
+.prompt-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prompt-card-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+[data-theme="pixel"] .prompt-card-title { font-size: 9px; }
+
+.prompt-card-ver {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border-radius: 8px;
+}
+
+[data-theme="pixel"] .prompt-card-ver { border-radius: 0; font-size: 7px; }
+
+.prompt-card-body {
+  padding: 16px 20px;
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.prompt-card-body::-webkit-scrollbar { width: 4px; }
+.prompt-card-body::-webkit-scrollbar-track { background: transparent; }
+.prompt-card-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.prompt-text {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+[data-theme="pixel"] .prompt-text { font-family: var(--font-pixel); font-size: 7px; line-height: 2; }
+
+.prompt-card-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.prompt-keyword {
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(108,92,231,0.1);
+  color: var(--tag-text);
+  border-radius: 6px;
+  border: 1px solid rgba(108,92,231,0.15);
+}
+
+[data-theme="pixel"] .prompt-keyword { border-radius: 0; font-size: 7px; }
+
+.copy-btn {
+  margin-left: auto;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+[data-theme="pixel"] .copy-btn { font-family: var(--font-pixel); font-size: 7px; border-radius: 0; }
+
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.copy-btn.copied { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ========== COLOR PALETTE SECTION ========== */
+#palette { padding: 80px 0; }
+
+.palette-group {
+  margin-bottom: 48px;
+}
+
+.palette-group-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+[data-theme="pixel"] .palette-group-title { font-size: 12px; }
+
+.palette-group-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+[data-theme="pixel"] .palette-group-desc { font-size: 8px; }
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.palette-swatch {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.palette-swatch:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+[data-theme="pixel"] .palette-swatch:hover { box-shadow: 0 0 12px var(--accent-glow); }
+
+.swatch-color {
+  height: 72px;
+  width: 100%;
+  position: relative;
+}
+
+.swatch-color::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+[data-theme="pixel"] .swatch-color::after { font-family: var(--font-pixel); font-size: 7px; }
+
+.swatch-info {
+  padding: 10px 12px;
+}
+
+.swatch-name-cn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+[data-theme="pixel"] .swatch-name-cn { font-size: 8px; }
+
+.swatch-name-en {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+[data-theme="pixel"] .swatch-name-en { font-size: 7px; }
+
+.palette-swatch.copied-hex .swatch-color::after {
+  content: 'Copied!';
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Color Rules Bar */
+.color-rules {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+}
+
+.color-rules h4 {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+[data-theme="pixel"] .color-rules h4 { font-size: 9px; }
+
+.rule-bars {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rule-bar {
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+[data-theme="pixel"] .rule-bar { border-radius: 0; font-size: 7px; }
+
+.rule-notes {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+[data-theme="pixel"] .rule-notes { font-size: 8px; }
+
+.rule-notes span {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #fff;
+}
+
+[data-theme="pixel"] .rule-notes span { border-radius: 0; font-size: 7px; }
+
+/* ========== SCROLL ANIMATE ========== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="pixel-icon"></div>
+      <span>PIXEL TIDES · UI Gallery</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">首页</a></li>
+      <li><a href="#timeline">时间线</a></li>
+      <li><a href="#gallery">画廊</a></li>
+      <li><a href="#prompts">Prompt</a></li>
+      <li><a href="#palette">配色</a></li>
+    </ul>
+    <div class="theme-toggle">
+      <button class="theme-btn active" data-theme-val="dark">🌙 暗色</button>
+      <button class="theme-btn" data-theme-val="pixel">👾 像素</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">DNF × PIXEL ART × 2026</div>
+    <h1>夏日像素逐浪<br>UI 设计全记录</h1>
+    <p>从概念探索到配色统一 — 跨越5个版本迭代、3套设计方案的完整视觉旅程</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">72</div>
+        <div class="stat-label">概念图</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">迭代版本</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">设计方案</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">13</div>
+        <div class="stat-label">资产合集</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-title fade-in">迭代时间线</div>
+    <div class="section-subtitle fade-in">从 V1 概念探索到 V5 配色统一的完整演进</div>
+    <div class="timeline-wrapper fade-in">
+      <div class="tl-card" onclick="scrollToGallery('all','B-pixel-tides')">
+        <div class="tl-dot"></div>
+        <div class="tl-ver">V1</div>
+        <div class="tl-date">2026.04.14</div>
+        <div class="tl-desc">三方案并行概念探索：深渊潮汐 / 像素逐浪 / 船长日志</div>
+        <span class="tl-tag">概念探索</span>
+      </div>
+      <div class="tl-card" onclick="scrollToGallery('plan-b','B-beach-concert')">
+        <div class="tl-dot"></div>
+        <div class="tl-ver">V2</div>
+        <div class="tl-date">2026.04.15</div>
+        <div class="tl-desc">方案B演唱会场景实验，探索战斗界面新方向</div>
+        <span class="tl-tag">场景实验</span>
+      </div>
+      <div class="tl-card" onclick="scrollToGallery('plan-b','B-pixel-tides-v3')">
+        <div class="tl-dot"></div>
+        <div class="tl-ver">V3</div>
+        <div class="tl-date">2026.04.15</div>
+        <div class="tl-desc">像素逐浪完整版：6页界面+UIKit组件，确立视觉方向</div>
+        <span class="tl-tag">完整体系</span>
+      </div>
+      <div class="tl-card" onclick="scrollToGallery('plan-b','B-pixel-tides-v4')">
+        <div class="tl-dot"></div>
+        <div class="tl-ver">V4</div>
+        <div class="tl-date">2026.04.15</div>
+        <div class="tl-desc">统一风格版 + 16:9宽屏适配 + UIKit精细化</div>
+        <span class="tl-tag">风格统一</span>
+      </div>
+      <div class="tl-card" onclick="scrollToGallery('plan-b','B-pixel-tides-v5')">
+        <div class="tl-dot"></div>
+        <div class="tl-ver">V5</div>
+        <div class="tl-date">2026.04.15</div>
+        <div class="tl-desc">配色统一版：全页面统一色板，最终交付品质</div>
+        <span class="tl-tag">最终版</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-title fade-in">设计画廊</div>
+    <div class="section-subtitle fade-in">全部概念图一览 · 点击放大查看细节</div>
+
+    <!-- Tabs: plans -->
+    <div class="gallery-tabs fade-in">
+      <button class="gallery-tab active" data-plan="all">全部方案</button>
+      <button class="gallery-tab" data-plan="plan-a">🌊 A · 深渊潮汐</button>
+      <button class="gallery-tab" data-plan="plan-b">🏖️ B · 像素逐浪</button>
+      <button class="gallery-tab" data-plan="plan-c">📜 C · 船长日志</button>
+    </div>
+
+    <!-- Filters: versions -->
+    <div class="filters fade-in" id="filtersBar">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PROMPTS -->
+<section id="prompts">
+  <div class="container">
+    <div class="section-title fade-in">Prompt 关键词库</div>
+    <div class="section-subtitle fade-in">效果图 ↔ Prompt 一一对应 · 点击图片放大 · 点击按钮复制完整 Prompt</div>
+
+    <div class="prompt-plan-tabs fade-in">
+      <button class="prompt-plan-tab active" data-prompt-plan="all">全部方案</button>
+      <button class="prompt-plan-tab" data-prompt-plan="A">🌊 A · 深渊潮汐</button>
+      <button class="prompt-plan-tab" data-prompt-plan="B-V1">🏖️ B · V1 基础</button>
+      <button class="prompt-plan-tab" data-prompt-plan="B-V3">🏖️ B · V3 完整</button>
+      <button class="prompt-plan-tab" data-prompt-plan="B-V4">🏖️ B · V4 统一</button>
+      <button class="prompt-plan-tab" data-prompt-plan="B-V5">🏖️ B · V5 最终</button>
+      <button class="prompt-plan-tab" data-prompt-plan="C">📜 C · 航海日志</button>
+    </div>
+
+    <div class="prompt-cards fade-in" id="promptGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- COLOR PALETTE -->
+<section id="palette">
+  <div class="container">
+    <div class="section-title fade-in">品牌配色面板</div>
+    <div class="section-subtitle fade-in">全套方案配色系统 · 点击色块复制色值</div>
+    <div id="paletteContainer" class="fade-in">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">&#8249;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">&#8250;</button>
+  <div class="lightbox-info" id="lightboxInfo"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>DNF 夏日像素风小游戏 · UI Design Gallery · 2026</p>
+    <p style="margin-top:4px">Crafted with 🎮 by Miko · Powered by WorkBuddy</p>
+  </div>
+</footer>
+
+<script>
+// =================== DATA ===================
+const BASE = './design-concepts/';
+
+const GALLERY_DATA = [
+  // === A: Abyssal Tide ===
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'主菜单', file:'Pixel_art_game_UI_main_menu_sc_2026-04-14T08-42-43.png' },
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'战斗', file:'Pixel_art_game_battle_interfac_2026-04-14T08-46-49.png' },
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'卡牌', file:'Pixel_art_game_card_design_sho_2026-04-14T08-48-21.png' },
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'营地', file:'Pixel_art_game_camp_scene__dar_2026-04-14T08-51-54.png' },
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'地图', file:'Pixel_art_game_map_interface___2026-04-14T08-55-02.png' },
+  { plan:'plan-a', dir:'A-abyssal-tide', ver:'V1', page:'商店', file:'Pixel_art_game_shop_interface__2026-04-14T09-02-57.png' },
+
+  // === B: Pixel Tides V1 ===
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'主菜单', file:'Pixel_art_game_UI_main_menu_sc_2026-04-14T09-06-31.png' },
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'战斗', file:'Pixel_art_game_battle_interfac_2026-04-14T09-10-25.png' },
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'卡牌', file:'Pixel_art_game_card_design_sho_2026-04-14T09-14-20.png' },
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'营地', file:'Pixel_art_game_camp_scene__bri_2026-04-14T09-18-07.png' },
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'地图', file:'Pixel_art_game_map_interface___2026-04-14T09-22-01.png' },
+  { plan:'plan-b', dir:'B-pixel-tides', ver:'V1', page:'商店', file:'Pixel_art_game_shop_interface__2026-04-14T09-25-41.png' },
+
+  // === B: Beach Concert V2 ===
+  { plan:'plan-b', dir:'B-beach-concert', ver:'V2', page:'战斗-A', file:'Pixel_art_16_bit_retro_game_ca_2026-04-15T06-59-51.png' },
+  { plan:'plan-b', dir:'B-beach-concert', ver:'V2', page:'战斗-B', file:'Pixel_art_card_battle_game_UI__2026-04-15T07-06-27.png' },
+  { plan:'plan-b', dir:'B-beach-concert', ver:'V2', page:'战斗-C', file:'Pixel_art_card_battle_game_UI__2026-04-15T07-06-32.png' },
+
+  // === B: Beach Concert V2b ===
+  { plan:'plan-b', dir:'B-beach-concert-v2', ver:'V2', page:'战斗-D', file:'Pixel_art_card_battle_game_UI__2026-04-15T07-30-29.png' },
+  { plan:'plan-b', dir:'B-beach-concert-v2', ver:'V2', page:'战斗-E', file:'Pixel_art_card_battle_game_UI__2026-04-15T07-32-01.png' },
+  { plan:'plan-b', dir:'B-beach-concert-v2', ver:'V2', page:'卡牌截图', file:'pixel_art_game_screenshot__car_2026-04-15T07-34-24.png' },
+
+  // === B: V3 ===
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'战斗', file:'Pixel_art_game_UI_battle_scree_2026-04-15T09-07-32.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'主菜单', file:'Pixel_art_game_UI_main_menu_sc_2026-04-15T09-08-42.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'地图', file:'Pixel_art_game_UI_map_interfac_2026-04-15T09-10-02.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'商店', file:'Pixel_art_game_UI_shop_interfa_2026-04-15T09-11-31.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'营地', file:'Pixel_art_tropical_beach_camp__2026-04-15T09-12-27.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3', ver:'V3', page:'卡牌', file:'Pixel_art_card_design_showcase_2026-04-15T09-19-43.png' },
+
+  // === B: V3 UIKit ===
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'卡牌组件', file:'Pixel_art_game_card_UI_kit_on__2026-04-15T09-17-12.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'UI组件-A', file:'Pixel_art_game_UI_kit_on_dark__2026-04-15T09-17-28.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'UI组件-B', file:'Pixel_art_UI_kit_on_dark_gray__2026-04-15T09-21-24.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'UI资产', file:'Pixel_art_game_UI_assets_on_da_2026-04-15T09-22-10.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'海滩组件', file:'Pixel_art_tropical_beach_game__2026-04-15T09-23-28.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v3-uikit', ver:'V3-UIKit', page:'商店组件', file:'Pixel_art_sea_cave_shop_UI_ele_2026-04-15T09-24-38.png' },
+
+  // === B: V4 ===
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'主菜单', file:'Pixel_art_game_main_menu__brig_2026-04-15T09-56-29.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'战斗', file:'Pixel_art_game_battle_screen___2026-04-15T10-06-07.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'卡牌', file:'Pixel_art_card_design_showcase_2026-04-15T10-07-15.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'营地', file:'Pixel_art_game_camp_scene__tro_2026-04-15T10-08-01.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'地图', file:'Pixel_art_game_map_interface___2026-04-15T10-10-09.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4', ver:'V4', page:'商店', file:'Pixel_art_game_shop_interface__2026-04-15T10-11-10.png' },
+
+  // === B: V4 UIKit ===
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-1', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-12-40.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-2', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-13-30.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-3', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-14-17.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-4', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-15-02.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-5', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-16-10.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-uikit', ver:'V4-UIKit', page:'组件-6', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T10-17-03.png' },
+
+  // === B: V4 16:9 ===
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'主菜单', file:'Pixel_art_game_main_menu__brig_2026-04-15T11-15-48.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'战斗', file:'Pixel_art_game_battle_screen___2026-04-15T11-15-49.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'卡牌', file:'Pixel_art_card_design_showcase_2026-04-15T11-15-52.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'营地', file:'Pixel_art_game_camp_scene__tro_2026-04-15T11-15-52.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'商店', file:'Pixel_art_game_shop_interface__2026-04-15T11-15-58.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9', ver:'V4-16:9', page:'地图', file:'Pixel_art_game_map_interface___2026-04-15T11-15-59.png' },
+
+  // === B: V4 16:9 UIKit ===
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-1', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-17-52.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-2', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-17-57.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-3', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-18-20.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-4', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-18-21.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-5', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-18-29.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v4-16x9-uikit', ver:'V4-16:9-UIKit', page:'组件-6', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-19-44.png' },
+
+  // === B: V5 ===
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'主菜单', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-36-37.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'战斗', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-36-46.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'卡牌', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-37-04.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'营地', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-38-08.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'地图', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-38-19.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5', ver:'V5', page:'商店', file:'Clean_crisp_pixel_art__16_bit__2026-04-15T11-45-06.png' },
+
+  // === B: V5 UIKit ===
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-1', file:'Pixel_art_game_UI_kit_on_solid_2026-04-15T11-57-33.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-2', file:'Pixel_art_game_UI_kit_on_solid_2026-04-16T01-27-41.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-3', file:'Pixel_art_game_UI_kit_on_solid_2026-04-16T01-28-22.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-4', file:'Pixel_art_game_UI_kit_on_solid_2026-04-16T01-28-57.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-5', file:'Pixel_art_game_UI_kit_on_solid_2026-04-16T01-29-31.png' },
+  { plan:'plan-b', dir:'B-pixel-tides-v5-uikit', ver:'V5-UIKit', page:'组件-6', file:'Pixel_art_game_UI_kit_on_solid_2026-04-16T01-30-14.png' },
+
+  // === C: Captain's Log ===
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'主菜单', file:'Pixel_art_game_UI_main_menu_sc_2026-04-14T09-35-53.png' },
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'战斗', file:'Pixel_art_game_UI_battle_scree_2026-04-14T09-40-55.png' },
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'卡牌', file:'Pixel_art_game_UI_card_design__2026-04-14T09-49-18.png' },
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'营地', file:'Pixel_art_game_UI_camp_scene___2026-04-14T09-51-53.png' },
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'地图', file:'Pixel_art_game_UI_map_interfac_2026-04-14T09-56-27.png' },
+  { plan:'plan-c', dir:'C-captains-log', ver:'V1', page:'商店', file:'Pixel_art_game_UI_shop_interfa_2026-04-14T10-00-19.png' },
+];
+
+// =================== STATE ===================
+let currentPlan = 'all';
+let currentVer = 'all';
+let filteredData = [...GALLERY_DATA];
+let lightboxIndex = 0;
+
+// =================== THEME ===================
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.documentElement.setAttribute('data-theme', btn.dataset.themeVal);
+  });
+});
+
+// =================== NAV HIGHLIGHT ===================
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+// =================== GALLERY TABS ===================
+document.querySelectorAll('.gallery-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentPlan = tab.dataset.plan;
+    currentVer = 'all';
+    renderFilters();
+    renderGallery();
+  });
+});
+
+// =================== FILTERS ===================
+function getVersions() {
+  let items = currentPlan === 'all' ? GALLERY_DATA : GALLERY_DATA.filter(d => d.plan === currentPlan);
+  return [...new Set(items.map(d => d.ver))];
+}
+
+function renderFilters() {
+  const bar = document.getElementById('filtersBar');
+  const versions = getVersions();
+  bar.innerHTML = `<button class="filter-btn active" data-ver="all">全部版本</button>` +
+    versions.map(v => `<button class="filter-btn" data-ver="${v}">${v}</button>`).join('');
+
+  bar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentVer = btn.dataset.ver;
+      renderGallery();
+    });
+  });
+}
+
+// =================== GALLERY RENDER ===================
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  filteredData = GALLERY_DATA.filter(d => {
+    if (currentPlan !== 'all' && d.plan !== currentPlan) return false;
+    if (currentVer !== 'all' && d.ver !== currentVer) return false;
+    return true;
+  });
+
+  grid.innerHTML = filteredData.map((d, i) => {
+    const planLabel = d.plan === 'plan-a' ? 'A·深渊潮汐' : d.plan === 'plan-b' ? 'B·像素逐浪' : 'C·船长日志';
+    return `
+      <div class="gallery-item" onclick="openLightbox(${i})">
+        <img src="${BASE}${d.dir}/${d.file}" alt="${d.page}" loading="lazy">
+        <div class="gallery-meta">
+          <h3>${d.page}</h3>
+          <div class="meta-tags">
+            <span class="meta-tag">${planLabel}</span>
+            <span class="meta-tag">${d.ver}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// =================== LIGHTBOX ===================
+function openLightbox(idx) {
+  lightboxIndex = idx;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function navLightbox(dir) {
+  lightboxIndex = (lightboxIndex + dir + filteredData.length) % filteredData.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  const d = filteredData[lightboxIndex];
+  document.getElementById('lightboxImg').src = `${BASE}${d.dir}/${d.file}`;
+  const planLabel = d.plan === 'plan-a' ? 'A·深渊潮汐' : d.plan === 'plan-b' ? 'B·像素逐浪' : 'C·船长日志';
+  document.getElementById('lightboxInfo').textContent = `${planLabel} / ${d.ver} / ${d.page} — ${lightboxIndex + 1} / ${filteredData.length}`;
+}
+
+// ESC close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+// Click outside
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+// =================== SCROLL TO GALLERY ===================
+function scrollToGallery(plan, dir) {
+  if (plan !== 'all') {
+    document.querySelectorAll('.gallery-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.plan === plan);
+    });
+    currentPlan = plan;
+  }
+  currentVer = 'all';
+  renderFilters();
+  renderGallery();
+  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+}
+
+// =================== SCROLL ANIMATIONS ===================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// =================== PROMPT DATA ===================
+const PROMPT_DATA = [
+  // A: Abyssal Tide
+  { plan:'A', page:'A-1 主菜单', ver:'V1', keywords:['深海','荧光','石碑','符文','水母','灯笼鱼'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_UI_main_menu_sc_2026-04-14T08-42-43.png',
+    prompt:'Pixel art game UI main menu screen, deep sea abyss theme, dark navy background (#0A1628) with bioluminescent cyan (#00E5FF) glow effects, 32x32 pixel grid style, glowing deep-sea creatures floating in background — anglerfish with lantern light, translucent jellyfish, bioluminescent plankton particles, ancient underwater ruins with coral overgrowth, massive stone archway as title frame, game title "ABYSSAL TIDE" in pixel font with cyan glow outline and golden shimmer, menu buttons styled as ancient stone tablets with glowing rune inscriptions, bottom navigation bar as barnacle-encrusted shipwreck plank, depth meter on left side, oxygen bubble counter top-right, 16-bit retro pixel art style, detailed pixel shading with dithering technique, moody underwater color palette, concept art' },
+  { plan:'A', page:'A-2 战斗界面', ver:'V1', keywords:['深海竞技场','鱿鱼BOSS','石板卡牌','荧光稀有度'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_battle_interfac_2026-04-14T08-46-49.png',
+    prompt:'Pixel art game battle screen, deep sea combat arena, underwater cave with glowing crystal formations, player: deep-sea diver in luminous suit with harpoon, enemy: giant abyssal squid boss with glowing tentacles, HUD: oxygen tank gauge (cyan→red), bioluminescence bar, 5 card slots as ancient stone tablets with glowing edges, card icons: trident/shield/potion/tentacle/pearl, rarity: common=cyan, rare=gold, legendary=magenta, action points as glowing pearl orbs, combo meter as pressure gauge, water current particle effects, pixel art style, concept art' },
+  { plan:'A', page:'A-3 卡牌设计', ver:'V1', keywords:['深海卡牌','珊瑚框','利维坦','漩涡卡背'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_card_design_sho_2026-04-14T08-48-21.png',
+    prompt:'Pixel art card design showcase, 6 deep-sea themed battle cards on ancient stone slab, each with barnacle and coral frame: Abyssal Strike (trident+cyan trail), Bioluminescent Shield (jellyfish dome), Deep Current (water vortex), Anglerfish Lure (lantern trap), Pearl of Restoration (luminous pearl), Leviathan\'s Wrath (sea serpent, golden frame), card backs: abyssal whirlpool pattern, rarity stars 1-5, mana as bubble icons, bioluminescent cyan and gold accents, concept art' },
+  { plan:'A', page:'A-4 营地场景', ver:'V1', keywords:['贝壳洞窟','热液喷口','寄居蟹NPC','石质工作台'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_camp_scene__dar_2026-04-14T08-51-54.png',
+    prompt:'Pixel art camp scene, underwater safe haven inside giant seashell grotto, bioluminescent coral and crystal illuminate cave, central: hydrothermal vent with warm orange glow and rising bubbles, left: card crafting stone pedestal with glowing rune circle, right: hermit crab merchant NPC in decorated shell, stalactites and bioluminescent starfish, inventory bar as shipwreck timber plank, jellyfish lanterns, dark navy and bioluminescent cyan palette, concept art' },
+  { plan:'A', page:'A-5 地图界面', ver:'V1', keywords:['深海海图','三叉戟节点','海怪','潜水钟'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_map_interface___2026-04-14T08-55-02.png',
+    prompt:'Pixel art map interface, deep sea expedition map, top-down, dark navy parchment with bioluminescent ink, nodes connected by glowing cyan pathways: battle(crossed tridents), elite(skull+tentacles), treasure(barnacle chest), rest(seashell grotto), shop(hermit crab), mystery(bubble ?), boss(kraken silhouette), player: glowing diving bell, depth indicator "DEPTH 1/5", sea monster illustrations, compass rose, pixel art roguelike map, concept art' },
+  { plan:'A', page:'A-6 商店界面', ver:'V1', keywords:['巨蛤商店','章鱼店主','珊瑚货架','气泡删卡'],
+    img:'./design-concepts/A-abyssal-tide/Pixel_art_game_shop_interface__2026-04-14T09-02-57.png',
+    prompt:'Pixel art shop interface, underwater merchant grotto inside giant clam shell, bioluminescent coral shelving, shopkeeper: wise old octopus with monocle and top hat, left: 3 cards on coral pedestals, center: relics (trident fragment, pearl necklace, diving helmet, compass), right: services (card removal bubbles, rune upgrade, healing anemone), treasure chest with gems, lanternfish ambient light, dark atmosphere + warm golden merchant lighting, concept art' },
+
+  // B: Pixel Tides V1
+  { plan:'B-V1', page:'B-1 主菜单', ver:'V1', keywords:['沙滩','冲浪板','椰树','彩色木牌'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_UI_main_menu_sc_2026-04-14T09-06-31.png',
+    prompt:'Pixel art game UI main menu screen, bright tropical island beach theme, vibrant daytime, crystal clear turquoise ocean (#0EA5E9), white sand beach with seashells and starfish, swaying palm trees with coconuts, colorful beach umbrellas (coral pink, sunset orange), game title "PIXEL TIDES" on large wooden surfboard sign, menu buttons as colorful wooden beach signs on rope — "SET SAIL!" (blue), "CONTINUE VOYAGE" (green), "CARD ALBUM" (gold), "SETTINGS" (pink), sandcastle with flag, crab walking, smiling sun with sunglasses, warm natural lighting, pixel art style, concept art' },
+  { plan:'B-V1', page:'B-2 战斗界面', ver:'V1', keywords:['沙滩竞技场','螃蟹BOSS','明信片卡牌','鸡尾酒血条'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_battle_interfac_2026-04-14T09-10-25.png',
+    prompt:'Pixel art battle screen, tropical beach arena, player: beach warrior with surfboard shield and starfish throwing stars, enemy: giant crab boss with coconut shell armor, HUD: tropical cocktail glass health bar, sandcastle enemy health, sundial turn counter, 5 postcard-style cards with tropical borders (surfboard slash/coconut bomb/tide wave/sand wall/tropical heal), rarity: common=sky blue, rare=sunset orange, legendary=golden sparkle, seashell action points, wave height combo meter, bright cheerful palette, concept art' },
+  { plan:'B-V1', page:'B-3 卡牌设计', ver:'V1', keywords:['竹席','漂流木框','贝壳角饰','藏宝图卡背'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_card_design_sho_2026-04-14T09-14-20.png',
+    prompt:'Pixel art card design showcase, 6 tropical cards on woven bamboo mat with hibiscus flowers, postcard frames with tropical wooden border and shell corners: Surf Strike (surfboard wave), Coconut Barricade (coconut wall), Tidal Surge (ocean wave), Tropical Storm (flying beach items), Island Feast (fruit platter), Kraken\'s Fury (golden kraken, legendary), card backs: treasure map with X-marks-the-spot, rarity: shell count 1-5, energy: water droplets, bright tropical colors, concept art' },
+  { plan:'B-V1', page:'B-4 营地场景', ver:'V1', keywords:['海滩篝火','鹈鹕NPC','冲浪板工作台','椰汁药水'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_camp_scene__bri_2026-04-14T09-18-07.png',
+    prompt:'Pixel art camp scene, tropical beach campsite at golden hour sunset, beach bonfire with crackling flames, player with ukulele, left: surfboard workbench on barrel with seashell ingredients, right: pelican merchant NPC with Hawaiian lei, bamboo stall with thatched roof, sunset sky gradient, inventory as driftwood plank, rest(hammock)/heal(coconut drink)/upgrade(sharpening stone)/map(compass), gold coins with palm stamp, smoothie potions, message-in-bottle card packs, warm golden-hour lighting, concept art' },
+  { plan:'B-V1', page:'B-5 地图界面', ver:'V1', keywords:['群岛藏宝图','帆船','羊皮纸','海龙传说'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_map_interface___2026-04-14T09-22-01.png',
+    prompt:'Pixel art map interface, tropical island archipelago treasure map, aged parchment with coffee stains, hand-drawn cartography, chain of islands connected by dotted sailing routes, nodes: battle(crossed swords flag), elite(skull-and-crossbones), treasure(golden chest+palm), rest(hammock between palms), shop(merchant ship), mystery(fog+?), boss(volcanic island+dragon), player: sailing ship with colorful sails, compass rose, sea monsters "Here Be Monsters", whale and dolphin silhouettes, warm treasure map aesthetic, concept art' },
+  { plan:'B-V1', page:'B-6 商店界面', ver:'V1', keywords:['Tiki酒吧','鹦鹉店主','竹屋','冲浪板墙饰'],
+    img:'./design-concepts/B-pixel-tides/Pixel_art_game_shop_interface__2026-04-14T09-25-41.png',
+    prompt:'Pixel art shop interface, tropical beach tiki bar and trading post, open-air bamboo hut with thatched palm leaf roof, string lights and paper lanterns, shopkeeper: jolly parrot NPC with pirate bandana, treasure chest cash register, left: 3 cards on bamboo stands, center: enchanted surfboard, tiki idol, storm conch, mermaid scale, spyglass, right: card removal(bonfire), upgrade(magical sand), health(coconut water), surfboards on wall, fishing nets, bright warm lantern lighting, concept art' },
+
+  // B: V3
+  { plan:'B-V3', page:'主菜单 · 场景版', ver:'V3', keywords:['冲浪板Logo','浅蓝木板','遮阳伞','对称椰树'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_game_UI_main_menu_sc_2026-04-15T09-08-42.png',
+    prompt:'Pixel art game main menu, bright sunny tropical beach. Clean pixel art with visible pixel blocks. Light blue wooden plank walkway, tiki-style entrance arch with "PIXEL TIDES" banner, coconut palms on sides, white sand with seashells and starfish, turquoise ocean, blue sky with clouds. Large surfboard sign with game logo in center. Menu buttons on wooden signboards hanging from rope. Bamboo torch stands on sides. Beach umbrella, sandcastle, hermit crab decorations. Symmetrical composition. Bright midday sun, no sunset. Game UI concept art' },
+  { plan:'B-V3', page:'战斗 · 演唱会舞台', ver:'V3', keywords:['金属桁架','LED舞台','音箱','聚光灯'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_game_UI_battle_scree_2026-04-15T09-07-32.png',
+    prompt:'Pixel art game battle screen, beach concert stage. Clean pixel art. Light blue wooden plank stage floor, metal truss frame overhead with stage lights, large LED screen backdrop, speaker stacks on both sides, drum kit and musical instruments on stage. Beach sand foreground, ocean in background. HP bars and card slots as battle HUD. Coconut palms flanking. Bunting flags and string lights. Seashells and musical notes decorations. Symmetrical layout. Bright daylight. Game UI pixel art, 16-bit style concept art' },
+  { plan:'B-V3', page:'卡牌设计', ver:'V3', keywords:['竹席底','漂流木卡框','贝壳角','海星稀有度'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_card_design_showcase_2026-04-15T09-19-43.png',
+    prompt:'Pixel art card design showcase, 6 tropical battle cards on bamboo mat. Clean pixel art. 2 rows of 3 cards, each with driftwood frame and seashell corners. Surf Strike red, Coconut Shield green, Tidal Wave blue, Tropical Storm purple, Island Feast pink, Leviathan gold legendary. Card backs with treasure map pattern. Starfish rarity indicators 1-5. Scattered seashells and coconut leaves. Natural daylight. Pixel art game card design concept' },
+  { plan:'B-V3', page:'营地场景', ver:'V3', keywords:['木板步道','鹈鹕商人','竹棚','篝火漂流木'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_tropical_beach_camp__2026-04-15T09-12-27.png',
+    prompt:'Pixel art camp scene, tropical beach campsite bright midday. Clean pixel art. Light blue wooden plank walkway, coconut palm shade, white sand, turquoise ocean background. Center: bonfire with driftwood logs. Left: surfboard workbench with coconut leaf canopy. Right: pelican merchant NPC with bamboo stall. Seashells, beach umbrellas, string lights. Inventory bar as driftwood plank at bottom. Symmetrical composition. No sunset. Game UI concept' },
+  { plan:'B-V3', page:'地图界面', ver:'V3', keywords:['热带群岛','帆船标','羊皮纸','虚线航路'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_game_UI_map_interfac_2026-04-15T09-10-02.png',
+    prompt:'Pixel art map interface, tropical island treasure map, top-down. Clean pixel art. Parchment background, turquoise ocean, chain of small islands connected by dotted routes. Island nodes with icons: swords, chest, hammock, ship, volcano. Player ship token. Compass rose, seashell border decorations. Bright colors. Pixel art game map UI concept' },
+  { plan:'B-V3', page:'商店 · 溶洞探险', ver:'V3', keywords:['海洞','章鱼NPC','水晶荧光','潮汐池'],
+    img:'./design-concepts/B-pixel-tides-v3/Pixel_art_game_UI_shop_interfa_2026-04-15T09-11-31.png',
+    prompt:'Pixel art shop interface, seaside cave grotto. Clean pixel art. Natural sea cave with stalactites, glowing turquoise and purple crystals, bioluminescent coral. Cave entrance showing ocean. Octopus NPC shopkeeper with explorer hat on rock throne. Items on rock shelves with crystal backlight. Tide pools with starfish. Shop UI panels. Mysterious bioluminescent lighting. Pixel art game shop concept' },
+
+  // B: V4
+  { plan:'B-V4', page:'主菜单', ver:'V4', keywords:['clean crisp','浅蓝木板','白蓝遮阳伞','对称'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_game_main_menu__brig_2026-04-15T11-15-48.png',
+    prompt:'Pixel art game main menu, bright sunny tropical beach, clean crisp pixel art with visible pixel blocks. Light blue wooden plank platform, white-blue striped umbrellas, coconut palms with green leaves on both sides symmetrically, golden sand with seashells, turquoise ocean, white foam waves, blue sky with white clouds, midday sun. Title "PIXEL TIDES" on surfboard sign in sand. Menu buttons as colored wood signs on rope. Symmetrical composition. No sunset. Game UI concept art, 16:9 widescreen' },
+  { plan:'B-V4', page:'战斗界面', ver:'V4', keywords:['浅蓝舞台','桁架灯光','鼓组','16:9'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_game_battle_screen___2026-04-15T11-15-49.png',
+    prompt:'Pixel art game battle screen, beach outdoor concert stage. Clean pixel art style. Light blue wooden plank stage, metal truss frame with spotlights on top, black speakers both sides, drum kit center back, coconut palm trees, sand beach with seashells, turquoise ocean, blue sky, beach umbrellas. Symmetrical composition. HP bars and 5 card slots as battle HUD. Bright midday sunlight. Game UI pixel art, 16:9' },
+  { plan:'B-V4', page:'卡牌设计', ver:'V4', keywords:['竹席','漂流木框','海星稀有度','6卡展示'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_card_design_showcase_2026-04-15T11-15-52.png',
+    prompt:'Pixel art card design showcase, 6 tropical themed battle cards on bamboo mat background. Clean pixel art style with visible pixel blocks. Cards in 2 rows of 3, each with driftwood frame and seashell corners. Surf Strike red, Coconut Shield green, Tidal Wave blue, Tropical Storm purple, Island Feast pink, Leviathan gold legendary. Card backs with treasure map pattern. Starfish rarity indicators. Scattered seashells and coconut leaves around. Bright natural daylight. Pixel art game card design concept, 16:9' },
+  { plan:'B-V4', page:'营地场景', ver:'V4', keywords:['浅蓝步道','竹棚','鹈鹕商人','椰叶遮阳'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_game_camp_scene__tro_2026-04-15T11-15-52.png',
+    prompt:'Pixel art game camp scene, tropical beach campsite at bright midday. Clean pixel art style with visible pixel blocks. Light blue wooden plank walkway, coconut palm trees providing shade, white sand beach, turquoise ocean background, blue sky white clouds. Center: small bonfire with driftwood log seats. Left: surfboard workbench crafting station with coconut leaf canopy. Right: pelican merchant NPC with bamboo stall and thatched roof. Seashells scattered on sand, beach umbrellas, string lights between palms. Inventory bar at bottom as driftwood plank. Symmetrical warm composition. No sunset. Game UI pixel art concept, 16:9' },
+  { plan:'B-V4', page:'地图界面', ver:'V4', keywords:['羊皮纸','群岛','帆船','指南针'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_game_map_interface___2026-04-15T11-15-59.png',
+    prompt:'Pixel art game map interface, tropical island treasure map, top-down view. Clean pixel art with visible pixel blocks. Parchment background, turquoise ocean, chain of small islands connected by dotted routes. Island nodes with icons: swords, chest, hammock, ship, volcano. Player ship token. Compass rose, seashell border decorations. Bright colors. Pixel art game map UI concept, 16:9 widescreen' },
+  { plan:'B-V4', page:'商店 · 溶洞', ver:'V4', keywords:['海洞','章鱼店主','水晶','生物荧光'],
+    img:'./design-concepts/B-pixel-tides-v4-16x9/Pixel_art_game_shop_interface__2026-04-15T11-15-58.png',
+    prompt:'Pixel art game shop interface, seaside cave grotto treasure shop. Clean pixel art style with visible pixel blocks. Natural sea cave interior with smooth rock walls, stalactites on ceiling, glowing turquoise and purple crystals, bioluminescent coral on walls providing colored glow. Cave entrance showing ocean and palms outside. Octopus NPC shopkeeper with explorer hat on rock throne. Cards and items displayed on rock shelf pedestals with crystal backlight. Tide pools with starfish on floor. Seashells scattered. Shop UI panels, buy buttons, price tags. Mysterious but bright bioluminescent lighting. Pixel art game shop UI concept, 16:9 widescreen' },
+
+  // B: V5
+  { plan:'B-V5', page:'主菜单', ver:'V5', keywords:['#B8D8E8木板','#3DD4D4海洋','音乐节','贝壳装饰'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-36-37.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Beach music festival main menu screen. Surfboard sign with game title "PIXEL TIDES" center, 4 wooden menu buttons hanging from rope with seashell clips. Coconut palms with string lights on both sides symmetrically, white-blue striped beach umbrellas, golden sand with seashells and conch shells, turquoise ocean with white foam waves, blue sky with fluffy clouds. Decorated with seashells, conch shells, sand, ocean waves. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+  { plan:'B-V5', page:'战斗界面', ver:'V5', keywords:['#B8D8E8舞台','#3DD4D4海面','音箱深蓝灰','珊瑚橙按钮'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-36-46.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Beach music festival battle screen. Light blue wooden plank stage #B8D8E8, metal truss frame with warm-toned stage lights, dark blue-gray speakers #3A4A5C and drum kit on both sides, coconut palms framing the stage. 5 battle card slots with seashell clips at bottom. HP bars with coral orange accents. Sand beach foreground with scattered seashells. Turquoise ocean #3DD4D4 and blue sky #87CEEB background. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+  { plan:'B-V5', page:'卡牌设计', ver:'V5', keywords:['#E8D5A3暖沙底色','角色占比2:1','漂流木框','海星稀有度'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-37-04.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Card design showcase: 6 battle cards on warm sand background #E8D5A3, arranged in 2 rows of 3. Each card has driftwood frame with seashell corner decorations, character illustration takes 2/3 of card height, stat area takes 1/3. Cards: Surf Strike red, Coconut Shield green, Tidal Wave turquoise, Tropical Storm purple, Island Feast pink, Leviathan gold legendary with special border glow. Card backs with treasure map pattern. Starfish rarity indicators 1-5. Decorated with seashells, conch shells. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+  { plan:'B-V5', page:'营地场景', ver:'V5', keywords:['#B8D8E8步道','#E8D5A3沙滩','竹棚','鹈鹕商人'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-38-08.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Beach music festival camp scene. Light blue wooden plank walkway #B8D8E8 across warm sand #E8D5A3, coconut palms #2D7A3E providing shade with string lights between them. Center: small bonfire with driftwood log seats on sand. Left: surfboard workbench crafting station with palm leaf canopy. Right: pelican merchant NPC with bamboo stall and thatched roof. White-blue striped beach umbrellas, scattered seashells and conch shells. Inventory bar at bottom as driftwood plank with seashell icons. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+  { plan:'B-V5', page:'地图界面', ver:'V5', keywords:['#E8D5A3羊皮纸','#3DD4D4海域','贝壳边框','帆船标'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-38-19.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Beach music festival treasure map interface. Top-down view. Warm parchment background #E8D5A3, turquoise ocean #3DD4D4 surrounding chain of tropical islands connected by dotted sailing routes. Island nodes with pixel art icons: crossed surfboards(battle), treasure chest with palm(treasure), hammock(rest), ship(shop), volcano(boss). Player sailing ship token with colorful flag. Compass rose with seashell decorations. Map border with driftwood frame and conch shell corners. Decorated with seashells, conch shells, sand, ocean waves. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+  { plan:'B-V5', page:'商店 · 海边音乐节', ver:'V5', keywords:['音乐节摊位','无NPC','#B8D8E8木架','冲浪板货架'],
+    img:'./design-concepts/B-pixel-tides-v5/Clean_crisp_pixel_art__16_bit__2026-04-15T11-45-06.png',
+    prompt:'Clean crisp pixel art, 16-bit retro style with visible pixel blocks. Soft pastel color palette: light blue wooden planks #B8D8E8, turquoise ocean #3DD4D4, sky blue #87CEEB, warm sand #E8D5A3, palm green #2D7A3E, coral orange accents #F5A07A. Beach music festival merchandise shop — outdoor market stall on sand beach, NO cave, NO NPC character. Light blue wooden plank shelving display #B8D8E8 with surfboards, musical instruments, and tropical merchandise. Coconut palm shade with string lights. Items displayed on driftwood shelves: cards on easel stands, tropical accessories, music festival souvenirs. Buy/sell buttons as wooden price tags with seashell clips. Turquoise ocean #3DD4D4 and palm trees in background. Decorated with seashells, conch shells, bunting flags, musical notes. Symmetrical balanced composition. Bright midday sunlight, no sunset.' },
+
+  // C: Captain's Log
+  { plan:'C', page:'C-1 主菜单', ver:'V1', keywords:['航海日志','羊皮纸','火漆封印','黄铜仪器'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_main_menu_sc_2026-04-14T09-35-53.png',
+    prompt:'Pixel art main menu, Age of Sail captain\'s log theme, open leather-bound journal on mahogany desk, parchment pages (#F5E6C8) with hand-drawn nautical charts, brass navigation instruments (sextant, astrolabe, spyglass, compass), inkwell with quill pen, melted candle (#E8A849), title "CAPTAIN\'S LOG" in calligraphy pixel font with gold leaf (#D4A853), menu buttons as wax-sealed journal entries (red seal+anchor, green seal+ship wheel, blue seal+compass, gold seal+gear), rope border with nautical knots, warm amber candlelight, vintage sepia palette, concept art' },
+  { plan:'C', page:'C-2 战斗界面', ver:'V1', keywords:['海战','三角帽','大炮','羊皮纸卡牌'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_battle_scree_2026-04-14T09-40-55.png',
+    prompt:'Pixel art battle screen, Age of Sail naval combat, stormy sea with galleon ships, cannon smoke, crashing waves, lightning, player: captain in tricorn hat and naval coat (#1E3A5F) with cutlass, enemy: pirate captain with eyepatch and hook hand, HUD as brass instrument panel: ship hull integrity (verdigris #2D8B6F), 5 aged parchment playing cards with ink borders and wax seal corners (cutlass/cannon/anchor/wind/rum), rarity: common=parchment, rare=brass, legendary=gold+red wax seal, barometer combo meter, cannon smoke effects, concept art' },
+  { plan:'C', page:'C-3 卡牌设计', ver:'V1', keywords:['桃花心木桌','铜角','火漆','航海墨水'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_card_design__2026-04-14T09-49-18.png',
+    prompt:'Pixel art card design showcase, 6 nautical cards on mahogany desk with brass fittings, aged parchment with ink borders and brass corner protectors: Broadside Barrage (cannon, red wax seal, ATK 9), Oak Hull Brace (ship hull, verdigris border, DEF 5), Trade Wind (compass arrows, naval blue border), Siren\'s Call (mermaid, shell decoration), Surgeon\'s Rum (rum bottle, amber border, HP+6), Leviathan\'s Tempest (sea serpent, gold border), card backs: compass rose mandala "C.L.", rarity: brass stars 1-5, cost: ink drops, warm candlelight, concept art' },
+  { plan:'C', page:'C-4 营地场景', ver:'V1', keywords:['船长室','桃花心木','航海图','老水手NPC'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_camp_scene___2026-04-14T09-51-53.png',
+    prompt:'Pixel art camp scene, ship captain\'s quarters, mahogany walls (#5D2906) with brass fixtures, arched windows showing moonlit ocean, captain\'s desk with lantern (#E8A849), open journal, quill pen, navigation charts, brass compass + sextant, hot tea cup, player: captain writing in journal, left: chart table with magnifying glass and wax seal kit, right: old sailor NPC with pipe and pegleg, trade goods (rum, spices, rope, lanterns), oil lamp, crossed cutlasses on wall, world map, leather tool belt inventory bar, warm amber candlelight, concept art' },
+  { plan:'C', page:'C-5 地图界面', ver:'V1', keywords:['航海图','经纬线','Terra Incognita','铜制量规'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_map_interfac_2026-04-14T09-56-27.png',
+    prompt:'Pixel art map interface, Age of Sail nautical chart, aged parchment (#F5E6C8) with burnt edges, hand-drawn cartography in ink brown (#4A3728), maritime trade routes, nodes: battle(crossed cutlasses), elite(jolly roger), treasure(chest+gold sparkle), rest(lighthouse), shop(harbor+merchant ship), mystery("Terra Incognita"+fog), boss(fortress+cannon towers), player: ornate brass ship token, completed=ink checkmark+date, locked=faded+"Uncharted", "PORT 4/8" brass plaque, sea monster illustrations "Here Be Dragons", compass rose with fleur-de-lis, wind cherub, vintage cartography palette, concept art' },
+  { plan:'C', page:'C-6 商店界面', ver:'V1', keywords:['码头商行','老船长','铜望远镜','火漆卷轴'],
+    img:'./design-concepts/C-captains-log/Pixel_art_game_UI_shop_interfa_2026-04-14T10-00-19.png',
+    prompt:'Pixel art shop interface, Age of Sail port trading post, heavy timber frame, aged wooden counter with brass fittings, shopkeeper: old sea captain with white beard, captain\'s hat, pipe, left: 3 cards on brass holders with parchment price tags, center: brass spyglass, exotic spice jars, bottled ship model, astrolabe, enchanted compass, treasure map fragment, right: card removal(burning parchment+candle), upgrade(cartographer\'s ink), health(surgeon\'s tonic) on cork board, ship lanterns (#E8A849), nautical rope, rum barrel, ship wheel, brass bell, warm amber lantern lighting, concept art' },
+];
+
+let currentPromptPlan = 'all';
+
+document.querySelectorAll('.prompt-plan-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.prompt-plan-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentPromptPlan = tab.dataset.promptPlan;
+    renderPrompts();
+  });
+});
+
+function renderPrompts() {
+  const grid = document.getElementById('promptGrid');
+  const filtered = currentPromptPlan === 'all' ? PROMPT_DATA : PROMPT_DATA.filter(p => p.plan === currentPromptPlan);
+
+  grid.innerHTML = filtered.map((p, i) => `
+    <div class="prompt-card">
+      ${p.img ? `<div class="prompt-card-img" onclick="openPromptLightbox('${p.img.replace(/'/g, "\\'")}')">
+        <img src="${p.img}" alt="${p.page}" loading="lazy">
+        <span class="img-zoom-hint">🔍 点击放大</span>
+      </div>` : ''}
+      <div class="prompt-card-header">
+        <div class="prompt-card-title">${p.page}</div>
+        <div class="prompt-card-ver">${p.ver}</div>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text">${p.prompt}</div>
+      </div>
+      <div class="prompt-card-footer">
+        ${p.keywords.map(k => `<span class="prompt-keyword">${k}</span>`).join('')}
+        <button class="copy-btn" onclick="copyPrompt(this, ${i})">📋 复制</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openPromptLightbox(src) {
+  // Reuse the existing lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('.lightbox-img');
+  lbImg.src = src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function copyPrompt(btn, idx) {
+  const filtered = currentPromptPlan === 'all' ? PROMPT_DATA : PROMPT_DATA.filter(p => p.plan === currentPromptPlan);
+  navigator.clipboard.writeText(filtered[idx].prompt).then(() => {
+    btn.classList.add('copied');
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = '📋 复制'; }, 1500);
+  });
+}
+
+// =================== PALETTE DATA ===================
+const PALETTE_DATA = [
+  {
+    id: 'plan-a',
+    title: '🌊 方案A「深渊潮汐 / Abyssal Tide」',
+    desc: '暗调深海荧光 × 像素风 — 从深渊黑暗到黎明曙光的视觉叙事弧线',
+    ref: 'Hyper Light Drifter 暗调荧光 × Shovel Knight 像素质感 × 深海生物发光',
+    colors: [
+      { hex:'#0A1628', cn:'深海藏蓝', en:'Deep Abyss Navy', role:'主背景' },
+      { hex:'#00E5FF', cn:'生物荧光青', en:'Bioluminescent Cyan', role:'荧光强调' },
+      { hex:'#FFD700', cn:'黎明金', en:'Dawn Gold', role:'能量高光' },
+      { hex:'#0D0D2B', cn:'深渊紫黑', en:'Abyss Dark', role:'深渊暗色' },
+      { hex:'#FF6B81', cn:'深海珊瑚', en:'Deep Coral', role:'珊瑚暖色' },
+      { hex:'#39FF14', cn:'荧光浮游', en:'Plankton Green', role:'荧光绿' },
+      { hex:'#FF1744', cn:'深渊警告', en:'Abyss Alert', role:'预警红' },
+      { hex:'#18FFFF', cn:'水母蓝', en:'Jellyfish Blue', role:'辅助蓝' },
+    ]
+  },
+  {
+    id: 'plan-b-v1',
+    title: '🏖️ 方案B V1「像素逐浪 / Pixel Tides」基础版',
+    desc: '明快热带海岛冒险 × 经典像素风 — 阳光沙滩的欢快度假氛围',
+    ref: 'Stardew Valley 海滩场景 × Eastward 像素质感 × 热带度假村',
+    colors: [
+      { hex:'#0EA5E9', cn:'海洋蓝', en:'Ocean Blue', role:'主色调' },
+      { hex:'#FCD34D', cn:'沙金', en:'Sand Gold', role:'沙滩/高亮' },
+      { hex:'#F97316', cn:'日落橙', en:'Sunset Orange', role:'强调色' },
+      { hex:'#22C55E', cn:'棕榈绿', en:'Palm Green', role:'自然元素' },
+      { hex:'#F472B6', cn:'珊瑚粉', en:'Coral Pink', role:'点缀色' },
+      { hex:'#38BDF8', cn:'天空蓝', en:'Sky Blue', role:'天空/背景' },
+      { hex:'#FFF8E7', cn:'椰奶白', en:'Coconut White', role:'高光/文字' },
+      { hex:'#FDDCB5', cn:'贝壳米', en:'Shell Beige', role:'辅助暖色' },
+    ]
+  },
+  {
+    id: 'plan-b-v3',
+    title: '🏖️ 方案B V3「像素逐浪」扩展版 (+4色)',
+    desc: 'V3在基础8色上新增4个演唱会专属色，共12色',
+    colors: [
+      { hex:'#0EA5E9', cn:'海洋蓝', en:'Ocean Blue', role:'主色调' },
+      { hex:'#FCD34D', cn:'沙金', en:'Sand Gold', role:'沙滩' },
+      { hex:'#F97316', cn:'日落橙', en:'Sunset Orange', role:'强调' },
+      { hex:'#22C55E', cn:'棕榈绿', en:'Palm Green', role:'自然' },
+      { hex:'#F472B6', cn:'珊瑚粉', en:'Coral Pink', role:'点缀' },
+      { hex:'#38BDF8', cn:'天空蓝', en:'Sky Blue', role:'天空' },
+      { hex:'#FFF8E7', cn:'椰奶白', en:'Coconut White', role:'高光' },
+      { hex:'#FDDCB5', cn:'贝壳米', en:'Shell Beige', role:'辅助暖' },
+      { hex:'#A855F7', cn:'演唱会紫', en:'Stage Purple', role:'🆕 舞台' },
+      { hex:'#EC4899', cn:'霓虹粉', en:'Neon Pink', role:'🆕 霓虹' },
+      { hex:'#06B6D4', cn:'溶洞青', en:'Cavern Cyan', role:'🆕 溶洞' },
+      { hex:'#FACC15', cn:'聚光金', en:'Spotlight Gold', role:'🆕 聚光' },
+    ]
+  },
+  {
+    id: 'plan-b-v4',
+    title: '🏖️ 方案B V4「像素逐浪」精简版 (7色)',
+    desc: '以参考图为风格锚点精简至7色，统一"clean crisp pixel art"',
+    colors: [
+      { hex:'#0EA5E9', cn:'海洋蓝', en:'Ocean Blue', role:'主色调/海洋/天空' },
+      { hex:'#87CEEB', cn:'天空浅蓝', en:'Sky Blue', role:'木板材质/舞台地面' },
+      { hex:'#FCD34D', cn:'沙金', en:'Sand Gold', role:'沙滩/金币/高亮' },
+      { hex:'#22C55E', cn:'棕榈绿', en:'Palm Green', role:'椰叶/自然' },
+      { hex:'#F472B6', cn:'珊瑚粉', en:'Coral Pink', role:'按钮点缀/花卉' },
+      { hex:'#FFF8E7', cn:'椰奶白', en:'Coconut White', role:'云朵/浪花/高光' },
+      { hex:'#06B6D4', cn:'溶洞青', en:'Cavern Cyan', role:'商店专用荧光' },
+    ]
+  },
+  {
+    id: 'plan-b-v5',
+    title: '🏖️ 方案B V5「像素逐浪」最终版 (10色·锚定参考图)',
+    desc: '严格锚定参考图配色，70%冷色基调 / 20%自然元素 / 10%点缀高光',
+    ref: '禁用: 溶洞青、紫色荧光、过饱和粉色',
+    colors: [
+      { hex:'#B8D8E8', cn:'木板浅蓝', en:'Plank Light Blue', role:'主材质色' },
+      { hex:'#3DD4D4', cn:'海洋青绿', en:'Ocean Turquoise', role:'近海水面' },
+      { hex:'#7EE8E8', cn:'浅绿松石', en:'Light Turquoise', role:'远海渐变' },
+      { hex:'#87CEEB', cn:'天空蓝', en:'Sky Blue', role:'天空/标题背景' },
+      { hex:'#E8D5A3', cn:'暖沙色', en:'Warm Sand', role:'沙滩/卡牌底色' },
+      { hex:'#2D7A3E', cn:'棕榈深绿', en:'Palm Dark Green', role:'树叶/自然装饰' },
+      { hex:'#5CB85C', cn:'棕榈浅绿', en:'Palm Light Green', role:'按钮高亮/生命值' },
+      { hex:'#3A4A5C', cn:'设备深蓝灰', en:'Equipment Dark', role:'音箱/鼓组' },
+      { hex:'#F5A07A', cn:'珊瑚橙', en:'Coral Orange', role:'按钮点缀' },
+      { hex:'#FFFFFF', cn:'白色', en:'White', role:'遮阳伞/云/高光' },
+    ],
+    rules: { cold:70, nature:20, accent:10 }
+  },
+  {
+    id: 'plan-c',
+    title: '📜 方案C「航海日志 / Captain\'s Log」',
+    desc: '大航海时代航海日志 × 复古混合像素风 — 羊皮纸质感 + 手绘航海图 + 黄铜仪器',
+    ref: '大航海时代系列 × 复古航海图 × 羊皮纸古文献 × 黄铜航海仪器',
+    colors: [
+      { hex:'#F5E6C8', cn:'羊皮纸黄', en:'Parchment Yellow', role:'主背景' },
+      { hex:'#4A3728', cn:'墨棕', en:'Ink Brown', role:'线条/文字' },
+      { hex:'#2D8B6F', cn:'铜绿', en:'Verdigris', role:'金属氧化' },
+      { hex:'#1E3A5F', cn:'海军蓝', en:'Naval Blue', role:'深色元素' },
+      { hex:'#C0392B', cn:'火漆红', en:'Sealing Wax Red', role:'封印/强调' },
+      { hex:'#D4A853', cn:'罗盘金', en:'Compass Gold', role:'金属/高光' },
+      { hex:'#E8A849', cn:'灯笼琥珀', en:'Lantern Amber', role:'光源/暖光' },
+      { hex:'#5D2906', cn:'桃花心木', en:'Mahogany', role:'木质家具' },
+    ]
+  },
+];
+
+function renderPalettes() {
+  const container = document.getElementById('paletteContainer');
+  container.innerHTML = PALETTE_DATA.map(group => {
+    let rulesHtml = '';
+    if (group.rules) {
+      rulesHtml = `
+        <div class="color-rules">
+          <h4>V5 配色规则</h4>
+          <div class="rule-bars">
+            <div class="rule-bar" style="flex:${group.rules.cold};background:linear-gradient(135deg,#87CEEB,#3DD4D4)">${group.rules.cold}% 冷色基调</div>
+            <div class="rule-bar" style="flex:${group.rules.nature};background:linear-gradient(135deg,#2D7A3E,#5CB85C)">${group.rules.nature}% 自然元素</div>
+            <div class="rule-bar" style="flex:${group.rules.accent};background:linear-gradient(135deg,#F5A07A,#FFFFFF)">${group.rules.accent}% 点缀高光</div>
+          </div>
+          <div class="rule-notes">
+            禁用色: <span style="background:#06B6D4">溶洞青</span> <span style="background:#A855F7">紫色荧光</span> <span style="background:#EC4899">过饱和粉色</span>
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="palette-group">
+        <div class="palette-group-title">${group.title}</div>
+        <div class="palette-group-desc">${group.desc}${group.ref ? '<br>参考: ' + group.ref : ''}</div>
+        <div class="palette-grid">
+          ${group.colors.map(c => `
+            <div class="palette-swatch" onclick="copyHex(this, '${c.hex}')" title="点击复制 ${c.hex}">
+              <div class="swatch-color" style="background:${c.hex}" data-hex="${c.hex}"></div>
+              <div class="swatch-info">
+                <div class="swatch-name-cn">${c.cn}</div>
+                <div class="swatch-name-en">${c.en} · ${c.role}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${rulesHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function copyHex(el, hex) {
+  navigator.clipboard.writeText(hex).then(() => {
+    el.classList.add('copied-hex');
+    setTimeout(() => el.classList.remove('copied-hex'), 1200);
+  });
+}
+
+// =================== INIT ===================
+renderFilters();
+renderGallery();
+renderPrompts();
+renderPalettes();
+
+// re-observe new fade-in elements
+document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
